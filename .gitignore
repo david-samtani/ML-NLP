@@ -1,0 +1,58 @@
+# Python bytecode/cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+hw1/venv/
+
+# Build / packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+
+# Test / tooling caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# macOS
+.DS_Store
+
+# Logs
+*.log
+
+# Weights & Biases
+wandb/
+**/wandb/
+
+# ML artifacts
+checkpoints/
+outputs/
+runs/
+*.ckpt
+*.pt
+*.pth
+*.bin
+*.onnx
+
+# Secrets / env files
+.env
+.env.*
+# Large model artifacts
+hw2/checkpoints/
+*.pth
+*.pt
+*.ckpt
