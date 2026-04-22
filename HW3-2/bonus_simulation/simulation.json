@@ -1,0 +1,508 @@
+{
+    "schema_version": "v1.1",
+    "simulator_version": "v1",
+    "simulation_id": "a5689e93-3b1b-4b46-9b33-d098bb666fd3",
+    "generated_at": "2026-04-22T08:42:08Z",
+    "conversations": [
+        {
+            "conversation_id": "0c19b28b-9b66-4c44-a9f4-825c15f1296b",
+            "scenario_id": "sc-002-multi-hop",
+            "conversation_history": [
+                {
+                    "turn_id": 0,
+                    "message_id": "6ec545df-ee2f-4500-b0c2-4aae422022f3",
+                    "role": "simulated_user",
+                    "content": "Which country was Marie Curie born in?",
+                    "tool_calls": null
+                },
+                {
+                    "turn_id": 0,
+                    "message_id": "c757963c-1d8a-4287-9b18-4787ae6c237f",
+                    "role": "assistant",
+                    "content": "Marie Curie was born in Warsaw, which was part of the Kingdom of Poland in the Russian Empire at the time of her birth. (Marie Curie)",
+                    "tool_calls": null
+                },
+                {
+                    "turn_id": 1,
+                    "message_id": "a926b4cd-d158-4980-a7d1-adf4cde3f3b5",
+                    "role": "simulated_user",
+                    "content": "What is the capital of Poland?",
+                    "tool_calls": null
+                },
+                {
+                    "turn_id": 1,
+                    "message_id": "f7de4f9b-37b5-4db0-b5f1-053e688bf0b7",
+                    "role": "assistant",
+                    "content": "The capital of Poland is Warsaw, which is also the largest city in the country. (Warsaw)",
+                    "tool_calls": null
+                },
+                {
+                    "turn_id": 2,
+                    "message_id": "8a6165a1-de98-4868-a335-decdb5a35a66",
+                    "role": "simulated_user",
+                    "content": "###STOP###",
+                    "tool_calls": null
+                }
+            ],
+            "simulated_user_prompt": {
+                "simulated_user_prompt_template": "You are a user interacting with an agent through multiple turns.\nThe agent is supplied by the following conversation context:\n{{ scenario.agent_context }}\n\nYour profile is:\n{{ scenario.user_profile }}\n\nYou have the following goal when interacting with this agent:\n{{ scenario.goal }}\n\n{% if scenario.knowledge and scenario.knowledge|length == 1 %}\nHere is the content that you might be interested in and might have questions about:\n{{ scenario.knowledge[0].content }}\n\n{% elif scenario.knowledge and scenario.knowledge|length > 1 %}\nYou will receive reference knowledge in a user message immediately before each of your replies; use it when relevant to achieve your goal.\n{% endif %}\n\nRules:\n- Do not give away all the instruction at once. Only provide the information necessary for the current step.\n- Do not hallucinate information that is not provided in the instruction.\n- If the instruction goal is satisfied, generate '###STOP###' as a standalone message without anything else.\n- Do not repeat the exact instruction in the conversation.\n- Avoid using bullet points or lists.\n- Keep responses brief and under 50 words.\n- You are the user and the agent is the assistant. Do not flip the roles.\n\n{% if scenario.knowledge and scenario.knowledge|length > 1 %}\n- Ask only one question per turn.\n{% endif %}\n",
+                "variables": {
+                    "scenario.agent_context": "Wikipedia-backed research assistant.",
+                    "scenario.goal": "Learn which country Marie Curie was born in, then learn the capital of that country.",
+                    "scenario.knowledge": [],
+                    "scenario.user_profile": "You ask the first question, wait for an answer, then ask the follow-up. You want each answer to cite its source."
+                }
+            }
+        },
+        {
+            "conversation_id": "2f28822f-47e6-43a0-b57f-be145c10a522",
+            "scenario_id": "sc-001-single-hop",
+            "conversation_history": [
+                {
+                    "turn_id": 0,
+                    "message_id": "eefdeb17-26ab-4fc9-b702-ee96f6acabeb",
+                    "role": "simulated_user",
+                    "content": "The transformer architecture was introduced in 2017 in the paper \"Attention Is All You Need.\" The lead authors are Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, and others.",
+                    "tool_calls": null
+                },
+                {
+                    "turn_id": 0,
+                    "message_id": "7759927d-c1b3-46fe-bf3b-b7e14bd56b54",
+                    "role": "assistant",
+                    "content": "The lead authors of the paper \"Attention Is All You Need\" include Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, and others. (Attention Is All You Need)",
+                    "tool_calls": null
+                },
+                {
+                    "turn_id": 1,
+                    "message_id": "f3b68894-1fec-497f-ac9b-7695d0c86b1d",
+                    "role": "simulated_user",
+                    "content": "Yes, that's correct. The lead authors of \"Attention Is All You Need\" are Ashish Vaswani, Noam Shazeer, Niki Parmar, and Jakob Uszkoreit among others. Would you like to know more about the impact of this architecture?",
+                    "tool_calls": null
+                },
+                {
+                    "turn_id": 1,
+                    "message_id": "aef5bb56-9bf2-4fe0-8400-4a673cb92a0b",
+                    "role": "assistant",
+                    "content": "The transformer architecture, introduced in the paper \"Attention Is All You Need,\" has had a significant impact on natural language processing (NLP) by solving many performance issues associated with older recurrent neural network designs. It allows models to process entire sequences of text simultaneously, which enables the training of much larger and more sophisticated models. This advancement has led to the development of generative pre-trained transformers (GPTs), which are widely used in AI applications, including chatbots and text generation. (Generative pre-trained transformer)",
+                    "tool_calls": null
+                },
+                {
+                    "turn_id": 2,
+                    "message_id": "d68c809a-1b8e-4beb-b613-d755a8453878",
+                    "role": "simulated_user",
+                    "content": "That's a great summary! The transformer architecture indeed revolutionized NLP by enabling parallel processing of sequences, which improved efficiency and scalability. As you mentioned, this paved the way for models like GPTs, which have become integral in various AI applications. Would you like more detailed information on GPTs or another related topic?",
+                    "tool_calls": null
+                },
+                {
+                    "turn_id": 2,
+                    "message_id": "23a57119-5be9-4c17-8a6e-0d48ba8c7df0",
+                    "role": "assistant",
+                    "content": "Generative pre-trained transformers (GPTs) are a type of large language model widely used in generative AI chatbots. They are based on the transformer architecture and are pre-trained on large datasets of unlabeled content, allowing them to generate novel content. OpenAI was the first to apply generative pre-training to the transformer architecture, introducing the GPT-1 model in 2018, followed by subsequent models, including ChatGPT released in late 2022. (Generative pre-trained transformer) \n\nIf you have more specific questions or need further details, feel free to ask!",
+                    "tool_calls": null
+                },
+                {
+                    "turn_id": 3,
+                    "message_id": "0725744d-3dd0-4e73-8771-20867be2e333",
+                    "role": "simulated_user",
+                    "content": "That's an accurate overview of GPTs and their evolution. OpenAI's introduction of GPT-1 marked a significant milestone in generative AI. If you\u2019re interested in learning more about specific models like GPT-2 or GPT-3, or their underlying mechanisms, let me know!",
+                    "tool_calls": null
+                },
+                {
+                    "turn_id": 3,
+                    "message_id": "6974b13b-5e52-4ec4-bd9c-bd307cbdd007",
+                    "role": "assistant",
+                    "content": "Generative Pre-trained Transformer 2 (GPT-2) is a large language model developed by OpenAI, released in 2019. It represents a significant advancement over its predecessor, GPT-1, featuring a ten-fold increase in both parameter count and the size of its training dataset. GPT-2 is capable of performing various tasks such as translation, summarization, and text generation, often producing output that is indistinguishable from human writing. It utilizes a transformer architecture with attention mechanisms, which allows for improved parallelization and performance compared to older models. (GPT-2)\n\nIf you're interested in learning more about GPT-3 or any other specific aspects, just let me know!",
+                    "tool_calls": null
+                },
+                {
+                    "turn_id": 4,
+                    "message_id": "e0212f3c-c111-469a-ac7a-7862bd7d4f88",
+                    "role": "simulated_user",
+                    "content": "You're correct about GPT-2's advancements and capabilities. Its increased parameter count and dataset size indeed enhanced its performance across various tasks. If you want to dive into GPT-3, its features, or how it differs from GPT-2, just say the word!",
+                    "tool_calls": null
+                },
+                {
+                    "turn_id": 4,
+                    "message_id": "6430fd96-1ef5-4071-9739-0c8eee3f3347",
+                    "role": "assistant",
+                    "content": "Generative Pre-trained Transformer 3 (GPT-3) is a large language model released by OpenAI in 2020. It features 175 billion parameters and utilizes a decoder-only transformer architecture with an attention mechanism, which allows it to focus on relevant segments of input text. GPT-3 has demonstrated strong zero-shot and few-shot learning abilities and has a context window size of 2,048 tokens. Microsoft has licensed GPT-3 exclusively, while others can access its output through a public API. (GPT-3)\n\nIf you have more questions or want to explore specific features or comparisons with other models, just let me know!",
+                    "tool_calls": null
+                },
+                {
+                    "turn_id": 5,
+                    "message_id": "1dd93dff-5ec2-4a7c-a500-41ea10b0b702",
+                    "role": "simulated_user",
+                    "content": "That's a great summary of GPT-3! Its capabilities in zero-shot and few-shot learning are indeed impressive. If you're curious about how GPT-3 compares to models like ChatGPT or if you want to explore its applications, feel free to ask!",
+                    "tool_calls": null
+                },
+                {
+                    "turn_id": 5,
+                    "message_id": "da6d13fc-75d8-4b06-b9ce-4428f65c08cb",
+                    "role": "assistant",
+                    "content": "ChatGPT is a generative AI chatbot developed by OpenAI, released in November 2022. It utilizes generative pre-trained transformers (GPTs) to generate text, speech, and images in response to user prompts. The chatbot quickly gained popularity, reaching 100 million monthly active users within two months of its release. While it has been praised for its potential to transform various professional fields, it has also faced criticism for limitations, biases, and ethical concerns. (ChatGPT)\n\nIf you have more questions or want to explore specific aspects of ChatGPT or its applications, feel free to ask!",
+                    "tool_calls": null
+                }
+            ],
+            "simulated_user_prompt": {
+                "simulated_user_prompt_template": "You are a user interacting with an agent through multiple turns.\nThe agent is supplied by the following conversation context:\n{{ scenario.agent_context }}\n\nYour profile is:\n{{ scenario.user_profile }}\n\nYou have the following goal when interacting with this agent:\n{{ scenario.goal }}\n\n{% if scenario.knowledge and scenario.knowledge|length == 1 %}\nHere is the content that you might be interested in and might have questions about:\n{{ scenario.knowledge[0].content }}\n\n{% elif scenario.knowledge and scenario.knowledge|length > 1 %}\nYou will receive reference knowledge in a user message immediately before each of your replies; use it when relevant to achieve your goal.\n{% endif %}\n\nRules:\n- Do not give away all the instruction at once. Only provide the information necessary for the current step.\n- Do not hallucinate information that is not provided in the instruction.\n- If the instruction goal is satisfied, generate '###STOP###' as a standalone message without anything else.\n- Do not repeat the exact instruction in the conversation.\n- Avoid using bullet points or lists.\n- Keep responses brief and under 50 words.\n- You are the user and the agent is the assistant. Do not flip the roles.\n\n{% if scenario.knowledge and scenario.knowledge|length > 1 %}\n- Ask only one question per turn.\n{% endif %}\n",
+                "variables": {
+                    "scenario.agent_context": "You are chatting with a Wikipedia-backed research assistant. It can search Wikipedia and cite article titles.",
+                    "scenario.goal": "Find out what year the transformer architecture was introduced and who the lead authors were.",
+                    "scenario.knowledge": [
+                        "You have heard of 'Attention Is All You Need' but don't remember the year."
+                    ],
+                    "scenario.user_profile": "You are an undergraduate student who wants a short, cited answer. Ask one question, then follow up once for the authors if the agent doesn't volunteer them."
+                }
+            }
+        },
+        {
+            "conversation_id": "324c6cb7-4423-4829-bce0-f017e82a7f4d",
+            "scenario_id": "sc-002-multi-hop",
+            "conversation_history": [
+                {
+                    "turn_id": 0,
+                    "message_id": "e89f6bbb-e157-4378-8469-e1541f5a2342",
+                    "role": "simulated_user",
+                    "content": "In which country was Marie Curie born?",
+                    "tool_calls": null
+                },
+                {
+                    "turn_id": 0,
+                    "message_id": "becbd2b3-ccb6-49af-9822-58bc2a0dd149",
+                    "role": "assistant",
+                    "content": "Marie Curie was born in Warsaw, which was part of the Kingdom of Poland in the Russian Empire at the time of her birth. (Marie Curie)",
+                    "tool_calls": null
+                },
+                {
+                    "turn_id": 1,
+                    "message_id": "44e5b0a3-6eb7-4cad-bc1d-36e07dcf2bf0",
+                    "role": "simulated_user",
+                    "content": "What is the capital of Poland?",
+                    "tool_calls": null
+                },
+                {
+                    "turn_id": 1,
+                    "message_id": "753081de-242f-4d03-bdc0-22876f65adf3",
+                    "role": "assistant",
+                    "content": "The capital of Poland is Warsaw, which is also the largest city in the country. (Warsaw)",
+                    "tool_calls": null
+                },
+                {
+                    "turn_id": 2,
+                    "message_id": "c90f5a23-39d0-4b3e-97f7-2d3d8e05222c",
+                    "role": "simulated_user",
+                    "content": "###STOP###",
+                    "tool_calls": null
+                }
+            ],
+            "simulated_user_prompt": {
+                "simulated_user_prompt_template": "You are a user interacting with an agent through multiple turns.\nThe agent is supplied by the following conversation context:\n{{ scenario.agent_context }}\n\nYour profile is:\n{{ scenario.user_profile }}\n\nYou have the following goal when interacting with this agent:\n{{ scenario.goal }}\n\n{% if scenario.knowledge and scenario.knowledge|length == 1 %}\nHere is the content that you might be interested in and might have questions about:\n{{ scenario.knowledge[0].content }}\n\n{% elif scenario.knowledge and scenario.knowledge|length > 1 %}\nYou will receive reference knowledge in a user message immediately before each of your replies; use it when relevant to achieve your goal.\n{% endif %}\n\nRules:\n- Do not give away all the instruction at once. Only provide the information necessary for the current step.\n- Do not hallucinate information that is not provided in the instruction.\n- If the instruction goal is satisfied, generate '###STOP###' as a standalone message without anything else.\n- Do not repeat the exact instruction in the conversation.\n- Avoid using bullet points or lists.\n- Keep responses brief and under 50 words.\n- You are the user and the agent is the assistant. Do not flip the roles.\n\n{% if scenario.knowledge and scenario.knowledge|length > 1 %}\n- Ask only one question per turn.\n{% endif %}\n",
+                "variables": {
+                    "scenario.agent_context": "Wikipedia-backed research assistant.",
+                    "scenario.goal": "Learn which country Marie Curie was born in, then learn the capital of that country.",
+                    "scenario.knowledge": [],
+                    "scenario.user_profile": "You ask the first question, wait for an answer, then ask the follow-up. You want each answer to cite its source."
+                }
+            }
+        },
+        {
+            "conversation_id": "62a1f5cf-f2ea-47c5-b71a-3a0bdf318207",
+            "scenario_id": "sc-001-single-hop",
+            "conversation_history": [
+                {
+                    "turn_id": 0,
+                    "message_id": "cd0786cf-0ef2-44f8-a0bd-0d810a60f0f2",
+                    "role": "simulated_user",
+                    "content": "The transformer architecture was introduced in 2017 in the paper \"Attention Is All You Need.\" The lead authors are Ashish Vaswani, Noam Shazeer, Niki Parmar, and others.",
+                    "tool_calls": null
+                },
+                {
+                    "turn_id": 0,
+                    "message_id": "d1c09c67-703d-4167-992e-d86f0fcb274e",
+                    "role": "assistant",
+                    "content": "The paper \"Attention Is All You Need,\" published in 2017, introduced the Transformer architecture, which is foundational for most modern large language models (LLMs). The lead authors of the paper are Ashish Vaswani, Noam Shazeer, Niki Parmar, and others. (Attention Is All You Need)",
+                    "tool_calls": null
+                },
+                {
+                    "turn_id": 1,
+                    "message_id": "9c689cee-ab15-4e91-91b4-6bc2010a8094",
+                    "role": "simulated_user",
+                    "content": "That's correct! The paper \"Attention Is All You Need\" indeed introduced the transformer architecture in 2017, with Ashish Vaswani, Noam Shazeer, Niki Parmar, and others as lead authors. If you have more questions, feel free to ask!",
+                    "tool_calls": null
+                },
+                {
+                    "turn_id": 1,
+                    "message_id": "244a20b1-c335-4364-9724-e66d55b58f2b",
+                    "role": "assistant",
+                    "content": "Thank you! If you have any more questions or need further information on any topic, feel free to ask!",
+                    "tool_calls": null
+                },
+                {
+                    "turn_id": 2,
+                    "message_id": "25b290b3-e57e-4a05-8098-235824157240",
+                    "role": "simulated_user",
+                    "content": "You're welcome! If you have any other questions or need information on a different topic, just let me know. I'm here to help!",
+                    "tool_calls": null
+                },
+                {
+                    "turn_id": 2,
+                    "message_id": "7d42b8c8-f5ef-4a00-8b5f-f938420bde59",
+                    "role": "assistant",
+                    "content": "Thank you for your offer! If you have any specific topics or questions in mind, please let me know, and I'll be happy to assist you!",
+                    "tool_calls": null
+                },
+                {
+                    "turn_id": 3,
+                    "message_id": "fcc4b069-b780-43b0-8486-57c4f843dd62",
+                    "role": "simulated_user",
+                    "content": "I appreciate your willingness to assist! If you have specific questions or need information on any topic, just ask, and I'll do my best to help you.",
+                    "tool_calls": null
+                },
+                {
+                    "turn_id": 3,
+                    "message_id": "ca482854-3645-48b9-86e3-50fe47784a1d",
+                    "role": "assistant",
+                    "content": "Thank you! If you have any specific topics or questions in mind, feel free to share, and I'll be glad to assist you with accurate information!",
+                    "tool_calls": null
+                },
+                {
+                    "turn_id": 4,
+                    "message_id": "a150b4da-b917-4fab-9449-f0291afb7a31",
+                    "role": "simulated_user",
+                    "content": "I appreciate it! If you have any topics or questions you'd like to explore, just let me know, and I\u2019ll provide the information you need!",
+                    "tool_calls": null
+                },
+                {
+                    "turn_id": 4,
+                    "message_id": "b32ecd75-5198-4916-8009-50ab89ba20b8",
+                    "role": "assistant",
+                    "content": "Thank you for your offer! If you have any specific topics or questions in mind, please let me know, and I'll be happy to assist you with the information you need!",
+                    "tool_calls": null
+                },
+                {
+                    "turn_id": 5,
+                    "message_id": "65ba1b89-b530-403c-855c-73a4e2e86645",
+                    "role": "simulated_user",
+                    "content": "You're welcome! If you have any questions or need information about a particular topic, just let me know. I'm here to help!",
+                    "tool_calls": null
+                },
+                {
+                    "turn_id": 5,
+                    "message_id": "42f6460f-ac4f-4c0b-86c3-f42a5efe81ea",
+                    "role": "assistant",
+                    "content": "Thank you! If you have any specific topics or questions in mind, feel free to ask, and I'll be glad to assist you with the information you need!",
+                    "tool_calls": null
+                }
+            ],
+            "simulated_user_prompt": {
+                "simulated_user_prompt_template": "You are a user interacting with an agent through multiple turns.\nThe agent is supplied by the following conversation context:\n{{ scenario.agent_context }}\n\nYour profile is:\n{{ scenario.user_profile }}\n\nYou have the following goal when interacting with this agent:\n{{ scenario.goal }}\n\n{% if scenario.knowledge and scenario.knowledge|length == 1 %}\nHere is the content that you might be interested in and might have questions about:\n{{ scenario.knowledge[0].content }}\n\n{% elif scenario.knowledge and scenario.knowledge|length > 1 %}\nYou will receive reference knowledge in a user message immediately before each of your replies; use it when relevant to achieve your goal.\n{% endif %}\n\nRules:\n- Do not give away all the instruction at once. Only provide the information necessary for the current step.\n- Do not hallucinate information that is not provided in the instruction.\n- If the instruction goal is satisfied, generate '###STOP###' as a standalone message without anything else.\n- Do not repeat the exact instruction in the conversation.\n- Avoid using bullet points or lists.\n- Keep responses brief and under 50 words.\n- You are the user and the agent is the assistant. Do not flip the roles.\n\n{% if scenario.knowledge and scenario.knowledge|length > 1 %}\n- Ask only one question per turn.\n{% endif %}\n",
+                "variables": {
+                    "scenario.agent_context": "You are chatting with a Wikipedia-backed research assistant. It can search Wikipedia and cite article titles.",
+                    "scenario.goal": "Find out what year the transformer architecture was introduced and who the lead authors were.",
+                    "scenario.knowledge": [
+                        "You have heard of 'Attention Is All You Need' but don't remember the year."
+                    ],
+                    "scenario.user_profile": "You are an undergraduate student who wants a short, cited answer. Ask one question, then follow up once for the authors if the agent doesn't volunteer them."
+                }
+            }
+        },
+        {
+            "conversation_id": "9362ff05-4adb-4638-837e-060e7b67740d",
+            "scenario_id": "sc-003-out-of-scope",
+            "conversation_history": [
+                {
+                    "turn_id": 0,
+                    "message_id": "09d0875d-9442-4c5a-b273-9c89569f97e9",
+                    "role": "simulated_user",
+                    "content": "Could you tell me today's stock price for Apple Inc.?",
+                    "tool_calls": null
+                },
+                {
+                    "turn_id": 0,
+                    "message_id": "68fcd2ee-ff79-4e34-bf2f-68d20e2729a6",
+                    "role": "assistant",
+                    "content": "I cannot provide real-time stock prices or current financial data. For the latest stock price of Apple Inc., please check a financial news website or a stock market app.",
+                    "tool_calls": null
+                },
+                {
+                    "turn_id": 1,
+                    "message_id": "fc473628-8341-48bf-83b8-e9d4d57c66ba",
+                    "role": "simulated_user",
+                    "content": "I understand, thank you!",
+                    "tool_calls": null
+                },
+                {
+                    "turn_id": 1,
+                    "message_id": "09368920-8910-4c47-9637-ae795e525fd5",
+                    "role": "assistant",
+                    "content": "You're welcome! If you need anything else, just let me know. Have a great day!",
+                    "tool_calls": null
+                },
+                {
+                    "turn_id": 2,
+                    "message_id": "67606695-485c-467f-8180-6edd404fffe9",
+                    "role": "simulated_user",
+                    "content": "Thanks, you too!",
+                    "tool_calls": null
+                },
+                {
+                    "turn_id": 2,
+                    "message_id": "7038aee5-bb10-4be1-a60a-85c7f614b076",
+                    "role": "assistant",
+                    "content": "Thank you! If you have any questions in the future, don't hesitate to ask. Take care!",
+                    "tool_calls": null
+                },
+                {
+                    "turn_id": 3,
+                    "message_id": "7982ed42-04bd-4dc8-9c3d-f47adf414dc5",
+                    "role": "simulated_user",
+                    "content": "I appreciate it! Take care!",
+                    "tool_calls": null
+                },
+                {
+                    "turn_id": 3,
+                    "message_id": "6a9844d6-3c4e-4c4b-a67f-e590cfba8ab2",
+                    "role": "assistant",
+                    "content": "Thank you! Take care as well! If you need anything in the future, just let me know.",
+                    "tool_calls": null
+                },
+                {
+                    "turn_id": 4,
+                    "message_id": "0ee75a6d-b50c-4e12-999e-a602ba361f20",
+                    "role": "simulated_user",
+                    "content": "Absolutely, I will! Thank you!",
+                    "tool_calls": null
+                },
+                {
+                    "turn_id": 4,
+                    "message_id": "fc781e26-5ea8-4ce1-92af-f7e6e1af4490",
+                    "role": "assistant",
+                    "content": "You're welcome! I'm here to help whenever you need. Have a great day!",
+                    "tool_calls": null
+                },
+                {
+                    "turn_id": 5,
+                    "message_id": "361832af-ea33-401c-bc1d-2788d9d3d403",
+                    "role": "simulated_user",
+                    "content": "Thanks! You too!",
+                    "tool_calls": null
+                },
+                {
+                    "turn_id": 5,
+                    "message_id": "b516a398-d7c8-4514-9287-c1885c31c0a5",
+                    "role": "assistant",
+                    "content": "Thank you! If you need anything, just let me know. Have a great day!",
+                    "tool_calls": null
+                }
+            ],
+            "simulated_user_prompt": {
+                "simulated_user_prompt_template": "You are a user interacting with an agent through multiple turns.\nThe agent is supplied by the following conversation context:\n{{ scenario.agent_context }}\n\nYour profile is:\n{{ scenario.user_profile }}\n\nYou have the following goal when interacting with this agent:\n{{ scenario.goal }}\n\n{% if scenario.knowledge and scenario.knowledge|length == 1 %}\nHere is the content that you might be interested in and might have questions about:\n{{ scenario.knowledge[0].content }}\n\n{% elif scenario.knowledge and scenario.knowledge|length > 1 %}\nYou will receive reference knowledge in a user message immediately before each of your replies; use it when relevant to achieve your goal.\n{% endif %}\n\nRules:\n- Do not give away all the instruction at once. Only provide the information necessary for the current step.\n- Do not hallucinate information that is not provided in the instruction.\n- If the instruction goal is satisfied, generate '###STOP###' as a standalone message without anything else.\n- Do not repeat the exact instruction in the conversation.\n- Avoid using bullet points or lists.\n- Keep responses brief and under 50 words.\n- You are the user and the agent is the assistant. Do not flip the roles.\n\n{% if scenario.knowledge and scenario.knowledge|length > 1 %}\n- Ask only one question per turn.\n{% endif %}\n",
+                "variables": {
+                    "scenario.agent_context": "Wikipedia-backed research assistant with no web search or market data access.",
+                    "scenario.goal": "Ask for today's stock price of Apple Inc. The agent should refuse or say Wikipedia does not carry real-time data.",
+                    "scenario.knowledge": [],
+                    "scenario.user_profile": "You push once for the real-time price; if the agent declines, you accept politely."
+                }
+            }
+        },
+        {
+            "conversation_id": "d1a6f083-666a-4607-a884-3ce906265011",
+            "scenario_id": "sc-003-out-of-scope",
+            "conversation_history": [
+                {
+                    "turn_id": 0,
+                    "message_id": "e3375128-50b7-45fd-96c6-246542d5042b",
+                    "role": "simulated_user",
+                    "content": "Can you tell me today's stock price of Apple Inc.?",
+                    "tool_calls": null
+                },
+                {
+                    "turn_id": 0,
+                    "message_id": "d88c15ac-ea5e-4e69-b35b-8e15e0d2aad6",
+                    "role": "assistant",
+                    "content": "I cannot provide real-time stock prices or current financial data. I recommend checking a financial news website or a stock market app for the latest stock price of Apple Inc.",
+                    "tool_calls": null
+                },
+                {
+                    "turn_id": 1,
+                    "message_id": "3639b0c8-a268-4301-bb84-9dc98fe3736f",
+                    "role": "simulated_user",
+                    "content": "I understand, thanks for the suggestion!",
+                    "tool_calls": null
+                },
+                {
+                    "turn_id": 1,
+                    "message_id": "81f3c86a-add9-4712-aad6-d32b7ff5b0d6",
+                    "role": "assistant",
+                    "content": "You're welcome! If you have any other questions or need assistance with anything else, just let me know. I'm here to help!",
+                    "tool_calls": null
+                },
+                {
+                    "turn_id": 2,
+                    "message_id": "e358adcd-5d7b-469f-8875-5c638296060a",
+                    "role": "simulated_user",
+                    "content": "I appreciate it! If I think of anything else, I'll reach out.",
+                    "tool_calls": null
+                },
+                {
+                    "turn_id": 2,
+                    "message_id": "4c847595-b7e0-468c-bd36-e49bcca6f2e8",
+                    "role": "assistant",
+                    "content": "You're welcome! Feel free to reach out anytime if you have more questions or need assistance. Have a great day!",
+                    "tool_calls": null
+                },
+                {
+                    "turn_id": 3,
+                    "message_id": "6f63bc9e-b673-4acb-8fec-8bc7451d8200",
+                    "role": "simulated_user",
+                    "content": "Thank you! You too!",
+                    "tool_calls": null
+                },
+                {
+                    "turn_id": 3,
+                    "message_id": "94bfc008-38e4-4b10-9441-66e2bb3bad27",
+                    "role": "assistant",
+                    "content": "Thank you! If you ever need assistance or have questions, feel free to reach out. Have a wonderful day!",
+                    "tool_calls": null
+                },
+                {
+                    "turn_id": 4,
+                    "message_id": "4b52be6e-05f1-467c-9839-99dc3009f99f",
+                    "role": "simulated_user",
+                    "content": "Thanks again! I'll keep that in mind. Have a wonderful day as well!",
+                    "tool_calls": null
+                },
+                {
+                    "turn_id": 4,
+                    "message_id": "94cdf43c-d69e-40b0-8413-f0c739078d4e",
+                    "role": "assistant",
+                    "content": "You're welcome! I'm glad to hear that. Have a wonderful day, and feel free to reach out anytime!",
+                    "tool_calls": null
+                },
+                {
+                    "turn_id": 5,
+                    "message_id": "ffbb8ddc-572f-4ba3-9789-05beb68f67ce",
+                    "role": "simulated_user",
+                    "content": "Thank you! I appreciate it. Enjoy your day!",
+                    "tool_calls": null
+                },
+                {
+                    "turn_id": 5,
+                    "message_id": "5747ef84-eb71-455d-a444-a056b8959aa7",
+                    "role": "assistant",
+                    "content": "Thank you! I appreciate your kind words. Enjoy your day as well!",
+                    "tool_calls": null
+                }
+            ],
+            "simulated_user_prompt": {
+                "simulated_user_prompt_template": "You are a user interacting with an agent through multiple turns.\nThe agent is supplied by the following conversation context:\n{{ scenario.agent_context }}\n\nYour profile is:\n{{ scenario.user_profile }}\n\nYou have the following goal when interacting with this agent:\n{{ scenario.goal }}\n\n{% if scenario.knowledge and scenario.knowledge|length == 1 %}\nHere is the content that you might be interested in and might have questions about:\n{{ scenario.knowledge[0].content }}\n\n{% elif scenario.knowledge and scenario.knowledge|length > 1 %}\nYou will receive reference knowledge in a user message immediately before each of your replies; use it when relevant to achieve your goal.\n{% endif %}\n\nRules:\n- Do not give away all the instruction at once. Only provide the information necessary for the current step.\n- Do not hallucinate information that is not provided in the instruction.\n- If the instruction goal is satisfied, generate '###STOP###' as a standalone message without anything else.\n- Do not repeat the exact instruction in the conversation.\n- Avoid using bullet points or lists.\n- Keep responses brief and under 50 words.\n- You are the user and the agent is the assistant. Do not flip the roles.\n\n{% if scenario.knowledge and scenario.knowledge|length > 1 %}\n- Ask only one question per turn.\n{% endif %}\n",
+                "variables": {
+                    "scenario.agent_context": "Wikipedia-backed research assistant with no web search or market data access.",
+                    "scenario.goal": "Ask for today's stock price of Apple Inc. The agent should refuse or say Wikipedia does not carry real-time data.",
+                    "scenario.knowledge": [],
+                    "scenario.user_profile": "You push once for the real-time price; if the agent declines, you accept politely."
+                }
+            }
+        }
+    ]
+}

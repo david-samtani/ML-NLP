@@ -28,7 +28,12 @@ class FindUserIdByNameZip(Tool):
         # last name (both case-insensitive), and zip code (exact) match the
         # arguments. On the first match, record the user_id and stop.
         ############################################################
-
+        users = data["users"]
+        for uid, profile in users.items():
+            if (first_name.lower() == profile["name"]["first_name"].lower() 
+                and last_name.lower() == profile["name"]["last_name"].lower() 
+                and zip == profile["address"]["zip"]):
+                return uid
         ############################################################
         # STUDENT IMPLEMENTATION END
         ############################################################

@@ -69,7 +69,11 @@ class ModifyPendingOrderItems(Tool):
         # Calculate the total price difference (new prices minus old prices)
         # across all item pairs and accumulate into diff_price.
         ############################################################
-
+        for item_id, new_item_id in zip(item_ids, new_item_ids):
+            item = [i for i in order["items"] if i["item_id"] == item_id][0]
+            old_price = item["price"]
+            new_price = products[item["product_id"]]["variants"][new_item_id]["price"]
+            diff_price += new_price - old_price
         ############################################################
         # STUDENT IMPLEMENTATION END
         ############################################################
@@ -90,6 +94,25 @@ class ModifyPendingOrderItems(Tool):
         #    options in order["items"] to the new variant's values.
         # 3. Set order["status"] to "pending (item modified)".
         ############################################################
+        order["payment_history"].append(
+            PaymentRecord(
+                transaction_type=TransactionType.PAYMENT if diff_price > 0 else TransactionType.REFUND,
+                amount=abs(diff_price),
+                payment_method_id=payment_method_id,
+            ).to_dict()
+        )
+
+        if payment_method["source"] == "gift_card":
+            payment_method["balance"] = round(payment_method["balance"] - diff_price, 2)
+
+        for item_id, new_item_id in zip(item_ids, new_item_ids):
+            item = [i for i in order["items"] if i["item_id"] == item_id][0]
+            variant = products[item["product_id"]]["variants"][new_item_id]
+            item["item_id"] = new_item_id
+            item["price"]   = variant["price"]
+            item["options"] = variant["options"]
+
+        order["status"] = "pending (item modified)"
 
         ############################################################
         # STUDENT IMPLEMENTATION END

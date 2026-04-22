@@ -52,7 +52,19 @@ class CancelPendingOrder(Tool):
         #    data["users"][order["user_id"]]["payment_methods"][payment_method_id]["balance"]
         #    and round to 2 decimal places.
         ############################################################
+        for payment in order["payment_history"]:
+            amount = payment["amount"]
+            pm_id  = payment["payment_method_id"]
 
+            refunds.append(PaymentRecord(
+                transaction_type=TransactionType.REFUND,
+                amount=amount,
+                payment_method_id=pm_id,
+            ))
+
+            if "gift_card" in pm_id:
+                gc = data["users"][order["user_id"]]["payment_methods"][pm_id]
+                gc["balance"] = round(gc["balance"] + amount, 2)
         ############################################################
         # STUDENT IMPLEMENTATION END
         ############################################################

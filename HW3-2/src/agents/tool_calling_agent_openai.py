@@ -38,7 +38,13 @@ def tools_info_to_oai_tools(
                 # 2. If the environment signals completion, invoke done_callback with the reward.
                 # 3. Store the observation string in action_response.
                 ############################################################
-            
+                kwargs = json.loads(args_json)
+                action = Action(name=name, kwargs=kwargs)
+                env_response = env.step(action)
+                if env_response.done:
+                    done_callback(env_response.reward)
+                action_response = env_response.observation
+
                 ############################################################
                 # STUDENT IMPLEMENTATION END
                 ############################################################
@@ -94,7 +100,12 @@ class ToolCallingAgentOpenAI(Agent):
         # STUDENT IMPLEMENTATION START
         # Instantiate an OpenAIAgent and assign it to openai_agent.
         ############################################################
-
+        openai_agent = OpenAIAgent(
+            name="retail_agent",
+            instructions=self.wiki,
+            model=self.model,
+            tools=openai_agent_tools,
+        )
         ############################################################
         # STUDENT IMPLEMENTATION END
         ############################################################
@@ -113,6 +124,10 @@ class ToolCallingAgentOpenAI(Agent):
             # 2. Save the agent's final natural language response to agent_text. 
             # 3. Update total_cost.
             ############################################################
+            result = Runner.run_sync(openai_agent, input_messages)
+            agent_text = result.final_output
+            usage = result.context_wrapper.usage
+            total_cost += usage.input_tokens * input_rate + usage.output_tokens * output_rate
 
             ############################################################
             # STUDENT IMPLEMENTATION END

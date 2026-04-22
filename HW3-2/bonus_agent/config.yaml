@@ -1,0 +1,15 @@
+agent_config:
+  agent_type: custom
+  agent_name: wikipedia-research-agent
+  custom_config:
+    module_path: arksim_wrapper.py
+    class_name: MyAgent
+
+scenario_file_path: scenarios.json
+output_file_path: ../bonus_simulation/simulation.json
+output_dir: ../bonus_simulation
+
+model: gpt-4o-mini
+num_conversations_per_scenario: 2
+max_turns: 6
+num_workers: 3

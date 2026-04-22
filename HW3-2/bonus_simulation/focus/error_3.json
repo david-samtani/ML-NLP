@@ -1,0 +1,15 @@
+{
+    "schema_version": "v1",
+    "scenarios": [
+        {
+            "scenario_id": "sc-002-multi-hop",
+            "user_id": "u-history-buff",
+            "goal": "Learn which country Marie Curie was born in, then learn the capital of that country.",
+            "agent_context": "Wikipedia-backed research assistant.",
+            "knowledge": [],
+            "user_profile": "You ask the first question, wait for an answer, then ask the follow-up. You want each answer to cite its source.",
+            "origin": {},
+            "assertions": []
+        }
+    ]
+}

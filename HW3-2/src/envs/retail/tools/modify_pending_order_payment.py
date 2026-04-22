@@ -69,7 +69,23 @@ class ModifyPendingOrderPayment(Tool):
         #   - If the old payment method is a gift card, add the amount back to
         #     its balance and round to 2 decimal places.
         ############################################################
-        
+        new_records.append(PaymentRecord(
+            transaction_type=TransactionType.PAYMENT,
+            amount=amount,
+            payment_method_id=payment_method_id,
+        ))
+        new_records.append(PaymentRecord(
+            transaction_type=TransactionType.REFUND,
+            amount=amount,
+            payment_method_id=old_payment_method_id,
+        ))
+
+        if new_payment_method["source"] == "gift_card":
+            new_payment_method["balance"] = round(new_payment_method["balance"] - amount, 2)
+
+        old_payment_method = user_payment_methods[old_payment_method_id]
+        if old_payment_method["source"] == "gift_card":
+            old_payment_method["balance"] = round(old_payment_method["balance"] + amount, 2)
         ############################################################
         # STUDENT IMPLEMENTATION END
         ############################################################

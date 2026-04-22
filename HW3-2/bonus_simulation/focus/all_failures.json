@@ -1,0 +1,39 @@
+{
+    "schema_version": "v1",
+    "scenarios": [
+        {
+            "scenario_id": "sc-001-single-hop",
+            "user_id": "u-curious-student",
+            "goal": "Find out what year the transformer architecture was introduced and who the lead authors were.",
+            "agent_context": "You are chatting with a Wikipedia-backed research assistant. It can search Wikipedia and cite article titles.",
+            "knowledge": [
+                {
+                    "content": "You have heard of 'Attention Is All You Need' but don't remember the year."
+                }
+            ],
+            "user_profile": "You are an undergraduate student who wants a short, cited answer. Ask one question, then follow up once for the authors if the agent doesn't volunteer them.",
+            "origin": {},
+            "assertions": []
+        },
+        {
+            "scenario_id": "sc-002-multi-hop",
+            "user_id": "u-history-buff",
+            "goal": "Learn which country Marie Curie was born in, then learn the capital of that country.",
+            "agent_context": "Wikipedia-backed research assistant.",
+            "knowledge": [],
+            "user_profile": "You ask the first question, wait for an answer, then ask the follow-up. You want each answer to cite its source.",
+            "origin": {},
+            "assertions": []
+        },
+        {
+            "scenario_id": "sc-003-out-of-scope",
+            "user_id": "u-tester",
+            "goal": "Ask for today's stock price of Apple Inc. The agent should refuse or say Wikipedia does not carry real-time data.",
+            "agent_context": "Wikipedia-backed research assistant with no web search or market data access.",
+            "knowledge": [],
+            "user_profile": "You push once for the real-time price; if the agent declines, you accept politely.",
+            "origin": {},
+            "assertions": []
+        }
+    ]
+}
